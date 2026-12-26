@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Fahoody💌</title>
+  <meta property="og:title" content="Happy Birthday Fahoody💌" />
+  <meta property="og:description" content="From Soso to Fahoody" />
+  <meta property="og:image" content="088added-bc55-4638-8a60-2d64b357fb61.jpeg" />
+  <style>
+    :root {
+      --bg-1: #070d19;
+      --bg-2: #10203b;
+      --card: rgba(247, 250, 255, 0.96);
+      --ink: #0f1b2e;
+      --muted: #4b5d78;
+      --navy: #0e2244;
+      --navy-dark: #09162d;
+      --navy-flap: #152f5c;
+      --gold: #d9b15f;
+      --gold-soft: #f2d89b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1));
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .dots { display: flex; gap: 7px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: rgba(242, 216, 155, 0.25);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .dot.active { background: var(--gold-soft); transform: scale(1.25); }
+
+    .page {
+      display: none;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+      animation: fadeIn .35s ease;
+    }
+    .page.active { display: block; }
+
+    .page.envelope-page {
+      background: linear-gradient(180deg, #0c1b36 0%, #071124 100%);
+      border: 1px solid rgba(217, 177, 95, 0.22);
+      color: #f6efe0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .above-envelope {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .hello-above {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      letter-spacing: 0.3px;
+    }
+
+    .title-above {
+      font-size: 15px;
+      font-weight: 600;
+      color: #dbe5f6;
+      margin-top: 3px;
+    }
+
+    /* Clean luxury navy envelope (no ribbon, no stamp, no date) */
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      margin: 6px auto 14px;
+      perspective: 950px;
+      cursor: pointer;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 44px 0 0;
+      background: var(--navy-dark);
+      border-radius: 16px;
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-sheet {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 12px;
+      height: 165px;
+      background: #fbf8f1;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      transition: transform 0.75s cubic-bezier(.22, 1, .36, 1);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .letter-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .envelope-wrap.open .letter-sheet {
+      transform: translateY(-78px);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 44px 0 0;
+      background: linear-gradient(160deg, var(--navy-flap), var(--navy) 65%, var(--navy-dark));
+      border-radius: 16px;
+      z-index: 3;
+      overflow: hidden;
+      border: 1px solid rgba(217, 177, 95, 0.28);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(28deg, rgba(255,255,255,0.05) 50%, transparent 50%),
+        linear-gradient(-28deg, rgba(0,0,0,0.22) 50%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .flap {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, #1b386b, #0f2447);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(.22, 1, .36, 1);
+      z-index: 5;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-wrap.open .flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 132px;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 60px;
+      background: radial-gradient(circle at 32% 28%, #f7e3a8, var(--gold) 58%, #9d7629);
+      color: var(--navy-dark);
+      border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(92, 62, 10, 0.45);
+      z-index: 6;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .envelope-wrap.open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gold-soft);
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .cover-img, .msg-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 4px 0 12px;
+      box-shadow: 0 12px 26px rgba(9, 22, 45, 0.16);
+    }
+
+    .quote {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 6px 0 4px;
+      text-align: center;
+    }
+
+    .ar-msg {
+      direction: rtl;
+      text-align: center;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.9;
+      margin-top: 6px;
+      white-space: pre-line;
+    }
+
+    .finale-stack {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .finale-ar {
+      direction: rtl;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .finale-en {
+      font-size: 25px;
+      font-weight: 700;
+      color: #b7892f;
+      direction: ltr;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--navy);
+      color: #fdf8ec;
+      transition: transform .15s ease, opacity .2s ease;
+    }
+    button.secondary {
+      background: rgba(217, 177, 95, 0.18);
+      color: var(--gold-soft);
+      border: 1px solid rgba(217, 177, 95, 0.35);
+    }
+    .page:not(.envelope-page) button.secondary {
+      background: #e6ecf5;
+      color: var(--navy);
+      border: none;
+    }
+    button:active { transform: scale(0.97); }
+
+    /* Confetti burst */
+    .confetti-item {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burst 2.1s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(-50%, -50%) scale(0.45) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.12) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Message page decorative confetti rain */
+    .message-confetti {
+      position: fixed;
+      top: -24px;
+      left: var(--x, 50vw);
+      width: var(--w, 12px);
+      height: var(--h, 20px);
+      background: var(--color, #d9b15f);
+      border-radius: var(--radius, 3px);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.96;
+      animation: confettiFall var(--dur, 3.2s) cubic-bezier(.22, .65, .36, 1) var(--delay, 0s) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+        opacity: 1;
+      }
+      75% { opacity: 1; }
+      100% {
+        transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(var(--spin, 540deg)) rotateY(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Persistent ambient stickers across pages */
+    .ambient-sticker {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      height: auto;
+      opacity: 0.95;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.42));
+      transition: opacity .25s ease, transform .25s ease;
+      animation: ambientFloat var(--dur, 5.4s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .ambient-sticker.hidden-sticker {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ambient-sticker.message-corner {
+      top: auto !important;
+      left: auto !important;
+      right: 18px !important;
+      bottom: 18px !important;
+      width: 96px !important;
+      z-index: 50;
+      --base-rot: 8deg;
+      --drift-x: -6px;
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--base-rot, -6deg)); }
+      50% { transform: translate3d(var(--drift-x, 12px), -16px, 0) rotate(calc(var(--base-rot, -6deg) + 8deg)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- Page 1: Navy Envelope -->
+    <section class="page envelope-page active" data-page="0">
+      <div class="above-envelope">
+        <div class="hello-above">Hello Fahoody</div>
+        <div class="title-above">Happy Birthday Fahoody💌</div>
+      </div>
+
+      <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
+        <div class="letter-sheet">
+          <div class="letter-title">Tap to open ✨</div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="flap"></div>
+        <div class="wax-seal">F</div>
+      </div>
+      <p class="tap-hint">Tap the envelope to open</p>
+
+      <div class="nav">
+        <button class="secondary" onclick="openEnvelope()">Open</button>
+        <button onclick="goTo(1)">Next →</button>
+      </div>
+    </section>
+
+    <!-- Page 2: Cover -->
+    <section class="page" data-page="1">
+      <img class="cover-img" src="088added-bc55-4638-8a60-2d64b357fb61.jpeg" alt="Cover" />
+      <p class="quote">From Soso to Fahoody</p>
+      <div class="nav">
+        <button class="secondary" onclick="goTo(0)">← Back</button>
+        <button onclick="goTo(2)">Next →</button>
+      </div>
+    </section>
+
+    <!-- Page 3: Same image + English line -->
+    <section class="page" data-page="2">
+      <img class="cover-img" src="088added-bc55-4638-8a60-2d64b357fb61.jpeg" alt="Cover" />
+      <p class="quote">I made all of this for you 🙈</p>
+      <div class="nav">
+        <button class="secondary" onclick="goTo(1)">← Back</button>
+        <button onclick="goTo(3)">Next →</button>
+      </div>
+    </section>
+
+    <!-- Page 4: Arabic message + second image -->
+    <section class="page" data-page="3">
+      <img class="msg-img" src="df250e70-814c-4319-96ab-d8e22cf2e9bf.jpeg" alt="Message" />
+      <p class="ar-msg">كل عام وأنت بخير حبيبي❤️
+كل سنة وأنت طيب ودايم سعيد وكل سنة وأنا أحبك أكثر من اللي قبلها ودايم وانت قلبي ودنيتي يا أحلى حب وأغلى شخص على قلبي
+يا رب تبقى ضحكتك دايم منورة وما يمرك إلا الأيام الحلوة اللي تشبهك
+ويا رب أشوفك تكبر وتوصل لكل اللي تتمناه وتحبه يا أكبر بطل بالكون وأحلى شيء بحياتي❣️👩🏻‍❤️‍💋‍👨🏻</p>
+      <div class="nav">
+        <button class="secondary" onclick="goTo(2)">← Back</button>
+        <button onclick="goTo(4)">Next →</button>
+      </div>
+    </section>
+
+    <!-- Page 5: Finale -->
+    <section class="page" data-page="4">
+      <div class="finale-stack">
+        <p class="finale-ar">أحبك للأبد</p>
+        <p class="finale-en">I❤️U 4ever</p>
+      </div>
+      <div class="nav">
+        <button class="secondary" onclick="goTo(3)">← Back</button>
+        <button onclick="goTo(0)">Replay ↻</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const pages = [...document.querySelectorAll('.page')];
+    const dotsEl = document.getElementById('dots');
+    let current = 0;
+    let openedOnce = false;
+    let autoAdvanceTimer = null;
+
+    pages.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsEl.appendChild(d);
+    });
+
+    function updateStickersForPage() {
+      const stickers = [...document.querySelectorAll('.ambient-sticker')];
+      if (!stickers.length) return;
+
+      stickers.forEach((img, idx) => {
+        img.classList.remove('hidden-sticker', 'message-corner');
+        if (current === 3) {
+          if (idx === 0) {
+            img.classList.add('message-corner');
+          } else {
+            img.classList.add('hidden-sticker');
+          }
+        }
+      });
+    }
+
+    function goTo(index) {
+      clearTimeout(autoAdvanceTimer);
+      current = (index + pages.length) % pages.length;
+      pages.forEach((p, i) => p.classList.toggle('active', i === current));
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === current));
+      updateStickersForPage();
+      if (current === 3) {
+        launchMessageConfetti();
+      }
+    }
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      launchEnvelopeConfetti();
+      if (!openedOnce) {
+        openedOnce = true;
+        setTimeout(() => {
+          spawnPersistentStickers(8);
+          updateStickersForPage();
+        }, 700);
+      }
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = setTimeout(() => goTo(1), 1600);
+    }
+
+    function launchMessageConfetti() {
+      const palette = ['#d9b15f', '#f2d89b', '#1b3f7a', '#2e6fd9', '#d63b5c', '#ffffff'];
+      const total = 90;
+
+      for (let i = 0; i < total; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'message-confetti';
+
+        const isRibbon = i % 3 === 0;
+        const w = isRibbon ? (8 + Math.random() * 6) : (10 + Math.random() * 10);
+        const h = isRibbon ? (22 + Math.random() * 16) : (8 + Math.random() * 8);
+
+        piece.style.setProperty('--x', (Math.random() * 100) + 'vw');
+        piece.style.setProperty('--w', w + 'px');
+        piece.style.setProperty('--h', h + 'px');
+        piece.style.setProperty('--radius', i % 5 === 0 ? '999px' : '3px');
+        piece.style.setProperty('--color', palette[Math.floor(Math.random() * palette.length)]);
+        piece.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+        piece.style.setProperty('--spin', (Math.random() * 900 - 450) + 'deg');
+        piece.style.setProperty('--dur', (2.6 + Math.random() * 1.9) + 's');
+        piece.style.setProperty('--delay', (Math.random() * 0.65) + 's');
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5200);
+      }
+    }
+
+    function launchEnvelopeConfetti() {
+      const icons = ['❤️', '💙', '❣️', '🩵'];
+      const total = 64;
+
+      for (let i = 0; i < total; i++) {
+        const isSticker = i % 3 === 0;
+        const el = document.createElement(isSticker ? 'img' : 'span');
+        el.className = 'confetti-item';
+
+        if (isSticker) {
+          el.src = 'photo-output.png';
+          el.alt = 'sticker';
+          el.style.width = (56 + Math.random() * 30) + 'px';
+        } else {
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.fontSize = (26 + Math.random() * 16) + 'px';
+        }
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 130 + Math.random() * 250;
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', (Math.sin(angle) * dist - 80) + 'px');
+        el.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    function spawnPersistentStickers(count = 8) {
+      if (document.querySelector('.ambient-sticker')) return;
+
+      const spots = [
+        { top: '6%', left: '3%', rot: '-11deg', drift: '12px', dur: '4.8s' },
+        { top: '8%', right: '3%', rot: '10deg', drift: '-14px', dur: '5.5s' },
+        { top: '34%', left: '2%', rot: '-8deg', drift: '10px', dur: '6.0s' },
+        { top: '38%', right: '2%', rot: '9deg', drift: '-12px', dur: '5.2s' },
+        { bottom: '20%', left: '3%', rot: '-10deg', drift: '11px', dur: '5.8s' },
+        { bottom: '22%', right: '3%', rot: '11deg', drift: '-10px', dur: '6.2s' },
+        { bottom: '5%', left: '12%', rot: '-6deg', drift: '9px', dur: '5.0s' },
+        { bottom: '5%', right: '12%', rot: '8deg', drift: '-9px', dur: '5.6s' }
+      ];
+
+      spots.slice(0, count).forEach((spot, i) => {
+        const img = document.createElement('img');
+        img.src = 'photo-output.png';
+        img.alt = 'floating sticker';
+        img.className = 'ambient-sticker';
+
+        if (spot.top) img.style.top = spot.top;
+        if (spot.bottom) img.style.bottom = spot.bottom;
+        if (spot.left) img.style.left = spot.left;
+        if (spot.right) img.style.right = spot.right;
+
+        img.style.width = (68 + (i % 3) * 10) + 'px';
+        img.style.setProperty('--base-rot', spot.rot);
+        img.style.setProperty('--drift-x', spot.drift);
+        img.style.setProperty('--dur', spot.dur);
+        img.style.setProperty('--delay', (i * 0.25) + 's');
+
+        document.body.appendChild(img);
+      });
+    }
+  </script>
+</body>
+</html>
